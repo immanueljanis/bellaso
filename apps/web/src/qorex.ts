@@ -1,40 +1,15 @@
-/** One message for QoreX: type URL and protobuf bytes. */
-export interface QorexEncodedMessage {
-  readonly typeUrl: string;
-  readonly value: Uint8Array | number[] | string;
-}
+import { hasCapability, type QorexNativeProvider } from "@qorechain/qorex-types";
 
-export interface QorexSignAndBroadcastResult {
-  readonly txHash: string;
-  readonly code: number;
-  readonly height?: number;
-  /** `shielded` when the committed transaction carries the ML-DSA-87 layer. */
-  readonly shield: string;
-}
+export type { QorexEncodedMessage, QorexSignAndBroadcastResult } from "@qorechain/qorex-types";
 
-interface QorexNativeProvider {
-  readonly capabilities?: readonly string[];
-  enable(chainId: string): Promise<void>;
-  getKey(chainId: string): Promise<{ bech32Address: string }>;
-  signAndBroadcast(request: {
-    chainId: string;
-    messages: readonly QorexEncodedMessage[];
-    memo?: string;
-    gasLimit?: number;
-  }): Promise<QorexSignAndBroadcastResult>;
-}
-
-declare global {
-  interface Window {
-    qorex?: { native?: QorexNativeProvider };
-  }
-}
-
-/** The QoreX native provider, or null when the extension is not installed or cannot sign and broadcast. */
+/**
+ * The QoreX native provider, or null when the extension is not installed or cannot sign and broadcast.
+ * A QoreX build without a capability list is accepted, because older builds do not send one.
+ */
 export function qorexNative(): QorexNativeProvider | null {
   const native = typeof window === "undefined" ? undefined : window.qorex?.native;
   if (!native) return null;
-  if (native.capabilities && !native.capabilities.includes("signAndBroadcast")) return null;
+  if (native.capabilities && !hasCapability(native, "signAndBroadcast")) return null;
   return native;
 }
 
