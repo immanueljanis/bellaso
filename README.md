@@ -4,6 +4,8 @@
 
 Quantum-safe stealth payments. No chain observer can link a payment to you, today or after Q-Day.
 
+**[Demo video (2:32)](https://youtu.be/r6TzAbgeCkE)** · [Live app](https://bellaso.vercel.app) · [Deck](https://bellaso.vercel.app/deck) · [Fest project page](https://build.qorechain.io/p/bellaso)
+
 Get paid in two ways:
 
 - **Method 1, payment link.** One link for every payer. The payer pays with QoreX, and the browser of the payer seals a new address to your ML-KEM-1024 key.
@@ -65,7 +67,10 @@ flowchart LR
 
 | What | Where |
 |---|---|
+| Demo video (2:32) | https://youtu.be/r6TzAbgeCkE |
 | Web app | https://bellaso.vercel.app |
+| Pitch deck | https://bellaso.vercel.app/deck |
+| Fest project page | https://build.qorechain.io/p/bellaso |
 | Pay page of the demo recipient | https://bellaso.vercel.app/pay/qor130jxjehyvf2ndr6lyutl9e09plv7k0epyhnmyz#k=b28fe7b8c9575ffb8d137581d33c2b2b |
 | Gateway health | https://gateway-production-4e82893b.up.railway.app/v1/health |
 
